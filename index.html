@@ -1,0 +1,704 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HAPPY BIRTHDAY AZZOO</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#061b13;
+    color:#f4e9c8;
+    font-family:Georgia,serif;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 20% 20%,#174832 0%,transparent 40%),
+    radial-gradient(circle at 80% 80%,#103c29 0%,transparent 45%),
+    linear-gradient(135deg,#04150e,#09291b,#03140d);
+    z-index:-2;
+}
+
+/* FLOWERS */
+
+.FLOWER{
+    position:fixed;
+    top:-30px;
+    color:#f8d878;
+    font-size:16px;
+    animation:fall linear infinite;
+    z-index:10;
+    pointer-events:none;
+    will-change:transform;
+}
+
+@keyframes fall{
+    to{
+        transform:translate3d(0,110vh,0) rotate(360deg);
+    }
+}
+
+/* HEARTS */
+
+.REDheart{
+    position:fixed;
+    bottom:-40px;
+    color:#ff9cae;
+    font-size:22px;
+    animation:floatUp linear infinite;
+    pointer-events:none;
+    z-index:1;
+    will-change:transform,opacity;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translate3d(0,-110vh,0) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* COVER */
+
+#cover{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    text-align:center;
+}
+
+.cover-box{
+    max-width:650px;
+    width:100%;
+    padding:45px 25px;
+    border:1px solid #c6a75b;
+    border-radius:25px;
+    background:rgba(4,27,17,.92);
+    box-shadow:0 0 50px #b69a4933;
+    animation:appear 1.2s ease;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.small{
+    color:#d4b66d;
+    letter-spacing:3px;
+    font-size:12px;
+    line-height:2;
+}
+
+.cover-box h1{
+    font-size:30px;
+    color:#f2d58b;
+    margin:25px 0;
+    line-height:1.7;
+}
+
+.cover-box p{
+    line-height:2;
+    color:#d8dfd1;
+    white-space:pre-line;
+    font-size:15px;
+}
+
+.emoji{
+    font-size:55px;
+    margin:18px;
+    animation:bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+}
+
+/* BUTTONS */
+
+button{
+    background:linear-gradient(135deg,#d8b969,#a7863f);
+    color:#092216;
+    border:none;
+    padding:14px 30px;
+    border-radius:30px;
+    font-size:15px;
+    font-family:Georgia,serif;
+    cursor:pointer;
+    margin-top:25px;
+    transition:transform .25s,box-shadow .25s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #d8b969;
+}
+
+/* BOOK */
+
+#book{
+    display:none;
+    min-height:100vh;
+    padding:35px 15px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.page{
+    display:none;
+    max-width:750px;
+    min-height:470px;
+    margin:25px auto;
+    padding:45px 30px;
+    border:1px solid #b89a55;
+    border-radius:25px;
+    background:linear-gradient(145deg,#0d3825,#071d14);
+    box-shadow:0 0 35px #c4a45b20;
+}
+
+.page.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    animation:pageIn .55s ease both;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:translateY(12px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.page h2{
+    color:#e7c779;
+    font-size:27px;
+    margin:18px 0;
+    line-height:1.6;
+}
+
+.page p{
+    font-size:16px;
+    line-height:2;
+    color:#e4e9dc;
+    max-width:570px;
+    white-space:pre-line;
+    overflow-wrap:anywhere;
+}
+
+.page .emoji{
+    font-size:65px;
+}
+
+/* NAVIGATION */
+
+.navigation{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin:20px auto;
+}
+
+#counter{
+    color:#d8bb75;
+    letter-spacing:2px;
+    font-size:14px;
+}
+
+.progress{
+    width:80%;
+    max-width:400px;
+    height:5px;
+    background:#284b37;
+    margin:20px auto;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+#bar{
+    width:0%;
+    height:100%;
+    background:#d8bb75;
+    border-radius:10px;
+    transition:width .3s ease;
+}
+
+/* FOOTER */
+
+footer{
+    color:#9caa96;
+    margin:40px 0 20px;
+    font-size:12px;
+    letter-spacing:2px;
+    line-height:2;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .cover-box{
+        padding:35px 18px;
+    }
+
+    .cover-box h1{
+        font-size:24px;
+    }
+
+    .cover-box p{
+        font-size:14px;
+    }
+
+    .page{
+        padding:35px 18px;
+        min-height:500px;
+        margin:20px auto;
+    }
+
+    .page h2{
+        font-size:23px;
+    }
+
+    .page p{
+        font-size:14px;
+        line-height:1.9;
+    }
+
+    .navigation{
+        gap:8px;
+    }
+
+    .navigation button{
+        padding:12px 20px;
+        font-size:13px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOWERS AND HEARTS -->
+
+<script>
+
+for(let i=0;i<35;i++){
+
+    let flower=document.createElement("div");
+
+    flower.className="FLOWER";
+    flower.innerHTML=["🌻","💐","🌼","✨"][Math.floor(Math.random()*4)];
+
+    flower.style.left=Math.random()*100+"%";
+    flower.style.animationDuration=(7+Math.random()*8)+"s";
+    flower.style.animationDelay=(-Math.random()*12)+"s";
+
+    document.body.appendChild(flower);
+}
+
+for(let i=0;i<12;i++){
+
+    let heart=document.createElement("div");
+
+    heart.className="REDheart";
+    heart.innerHTML="♡";
+
+    heart.style.left=Math.random()*100+"%";
+    heart.style.animationDuration=(7+Math.random()*7)+"s";
+    heart.style.animationDelay=(-Math.random()*10)+"s";
+
+    document.body.appendChild(heart);
+}
+
+</script>
+
+
+<!-- COVER PAGE -->
+
+<section id="cover">
+
+<div class="cover-box">
+
+<div class="small">
+💖💐 YAH APKA SPECIAL DAY OR SPECIAL BANANE KE LIYE 🤲🏻 • AZOO 🧿🥂
+</div>
+
+<div class="emoji">🧿🌻💐🌼</div>
+
+<h1>
+HMESHA ESE HI HAPPY 🤗 RAHIYE GA OR SEHATMAND 💖 RHIYGA MERY DUA H AAJ (✿◠‿◠) AP SB SE ZADA HAPPY RHO 🧿🤲🏻
+<br>
+Made with love by me 😾😝💋💖💐
+</h1>
+
+<p>
+APKO AAJ MAI 3 WISH DUNGI AAJ AP JO BHI MNGOGE INSHALLAH...🤲🏻🌸🥰
+
+VO 3 WISH PURI HUGI HI HUGI ALLAH ZARUR KREGE...😇🙂‍↕️
+
+ALLAH YH 3 WISH ZARUR PURI KREGE 💐☺️
+
+CHALO ANKHE BND KRO APNE MN MAI 3 WISH MNGOGE OR ANKHE KHOLO OR BOLO AMEEN SUMMA AMEEN🤲🏻💖🤗🧿
+
+APKA AAJ KA DAY SB SE ZADA ACHA BANANE KI KOSHISH KR RHI THI BS TO SOCHA YH BANA LO MUJEH NHI PATA YH APKO KESA LG RHA HUGA BUT MNE TRY KIA BS.....💖🤧😭
+
+JESE AP KRTE HO MERE DIL JITNE KI PR NHI JIT PATE 🙄😝
+
+ANGE OR BHI LIKHA H APKE LIYE 🙄😝
+</p>
+
+<button onclick="start()">OPEN 🧿🤲🏻 ✨</button>
+
+<p style="margin-top:25px;font-size:12px;color:#a6b5a5">
+17 PAGE • HAPPY BIRTHDAY AZZOO
+</p>
+
+</div>
+</section>
+
+
+<!-- BOOK -->
+
+<section id="book">
+
+<div class="small">KCH SHAYERI 💚</div>
+
+<div class="progress">
+<div id="bar"></div>
+</div>
+
+<div id="pages"></div>
+
+<div class="navigation">
+
+<button onclick="previous()">← HEART</button>
+
+<span id="counter">01 / 17</span>
+
+<button onclick="next()">NEXT →</button>
+
+</div>
+
+<footer>
+EK BAAR PHR SE HAPPY BIRTHDAY CUTIE ACHE SE ENJOY KRNA 💖
+</footer>
+
+</section>
+
+
+<script>
+
+/* ALL BIRTHDAY PAGES */
+
+const data = [
+
+[
+"01 • EK SHAYERI HO JAYE 🤧😁🙈",
+"EK SHAYERI HO JAYE 🤧😁🙈",
+`PATA NHI KESI HUGI BUT LET TRY 🤧
+
+Tumhe chaand kyun kahe, tum toh usse bhi haseen ho,
+Par thode se khadoos aur beshak bade namkeen ho. 🌙
+
+Kabhi tum par pyaar aata hai,
+Toh kabhi tumhari harkaton par gussa,
+Kabhi dil karta hai tumse dher saari baatein karun,
+Toh kabhi mann karta hai tumhe sunaun achha-khaasa. 😤
+
+Aur haan, ek baat yaad rakhna,
+Main abhi bhi tumse gussa hoon,
+Katti hoon tumse, aur filhaal naraz bhi,
+Ye mat samajhna ki sab kuch bhool gayi hoon. 🤧
+
+Nafrat karne ki baat toh bilkul alag hai,
+Tumse nafrat karna mere bas ki baat nahi,
+Gussa hazaar baar kar sakti hoon tum par,
+Par tumhari fikr karna chhod doon,
+Itni bhi buri meri aadat nahi. ❤️
+
+Toh janab, zyada khush mat hona,
+Abhi maafi bhi baaki hai aur hisaab bhi,
+Pyaar apni jagah hai, gussa apni jagah,
+Aur tum khadoos hi rahoge... ye bhi yaad rakhna! 😝💚`,
+"🌙"
+],
+
+[
+"02 • 19/12/2026",
+" TOH AAJ APKA BIRTHDAY H ESLIYE APKE LIYE ITNI MEHNAT KRI H  ",
+`acha toh apko pta h mujhe aaj apka birthday h mujhe yaad tha pta nhi kyu or esliye  yh web mne banai h apne hatho se 2 din pehele es pr mne 2 din kaam kia h to kami agr nikali toh soch lena 🙄💀😾`,
+"🎂"
+],
+
+[
+"03 or kch baate apke liye jo apse bolni h janab ji 💐🤗",
+"TUMSE EK SHIKAYAT HAMESHA RAHEGI",
+`Tumse ek shikayat hamesha rahegi,
+Tumhari kuch aadaton se narazgi hamesha rahegi.
+
+Pata nahi tum itni ladkiyon se baatein kyun karte ho,
+Har kisi ko itni attention dene ki zaroorat kyun samajhte ho.
+
+Main tum par koi haq jatane nahi aayi,
+Na hi tumhari duniya ko apne hisaab se chalane aayi.
+
+Bas itna samajh lena, janab,
+Mujhe bheed mein shamil hona pasand nahi,
+Agar kisi ki zindagi mein jagah mile,
+Toh woh jagah khaas honi chahiye, aam nahi.
+
+Mujhe khoobsurat baaton se zyada sachchai pasand hai,
+Hazaar logon ki attention se zyada ek insaan ki loyalty pasand hai.
+
+Kabhi-kabhi tumhari baatein achhi lagti hain,
+Aur kabhi tumhari harkatein dil ko hurt kar jaati hain.
+
+Phir bhi aaj tumhara din hai,
+Isliye meri shikayatein thodi der ke liye side mein hain.
+
+Bas ek baat yaad rakhna,
+Kisi ko special feel karwana hai toh use special hi rakho,
+Har kisi ke liye ek jaise mat bano.
+
+Happy Birthday, Mr. Khadoos! 💚
+Khush raho, haste raho aur thode sudhar bhi jao.`,
+"🎂"
+],
+
+[
+"04 • KITNNE BADE HO GYA",
+"TO MR KHADOOS! 😝",
+"ap kitne saal ke hu gye ho pr...\n\nEk baat bolun? Tum kabhi kabhi itne khadoos kyun ban jaate ho? Har baat par gussa, har baat par attitude! Lekin phir bhi pata nahi kaise tumhari ye irritating si personality bhi achi lagti hai. Ab zyada hawa mein mat udna. 😂😝",
+"😤"
+],
+
+[
+"05 • BTW AB YH ITNA ACHA GIFT",
+"KHUSH HO GYE NA? 😝",
+"💚 hn hn huge hi akhir mne jo dia h or yh nhi sochna ki yh mai tumhse baat krne ke liye yh htum se piyar krti ho esliye de rhi ho bs tumhra din sb se zada acha jye saal khtm hune se pehele esliye dia h tumne kch ache kaam kia h esliye allah ne mujeh kaha usse thoda sa happy kr do 🙄🙄😝",
+"🎁"
+],
+
+[
+"06 • CHLO PRAYER KRTE H",
+"TUMHRE LIYE 🤲🏻🧿",
+"May Allah Protect You har musibato or buri nazar se 🧿🤲🏻💖\n\nbachye allah apko 🤲\n\nyah allah sb ko sb ke hisse ki sari cheeze dena ji jisko milna chhaiye jo jiska hakdaar h usse vo sb dena lambi umar dena allah esko hmesha khush rkhna or sb se pehele sb ke gunaho ko maaf krna allah ham sb se bahut gunah kia h mai un gunaho se maafi mngta ho allah mujhe maaf kr de tu bada rhehmat vala h tu bada dil vala h mujeh bhi maaf kr ....🤲🏻💖🥰\n\nameen\n\n(bs yh apko padhna tha mne mery trh se dua mng li thi).",
+"🤲🏻"
+],
+
+[
+"07 • APKE DREAMS",
+"May Every Dream Come True ✨",
+"Jo bhi dreams tumne apne dil mein chhupa rakhe hain, Allah kare unmein se har ek poora ho. Ameen.",
+"🌟"
+],
+
+[
+"08 • APKI SMILE",
+"NEVER LOSE YOUR SMILE",
+"hmesha haste rho or khush rho 💖💐🤗",
+"🌻"
+],
+
+[
+"09 • THE BIG TEDDY HUG",
+"LO EK TEDDY HUG 🧸",
+"Ye lo ek imaginary teddy! Jab duniya annoying lage, jab din kharab ho ya jab kuch samajh na aaye, bas yaad rakhna ki difficult days bhi pass ho jaate hain. apne uper turst rkho bs.",
+"🧸"
+],
+
+[
+"10 • YH LO AAJ TUMHRE LIYE",
+"EK CHOTI SI CHEEZ 😂😾",
+"😘💋💋💋💋\n\nEsse yh nhi samjhna ki mai tumhe piyar krti ho 😂😾",
+"💋"
+],
+
+[
+"11 • OR AB YH MT SOCHNA",
+"CHLO MSG YA CALL KR LETA 🙄",
+"MAI TUMSE BAAT NHI KRNE VLI BS AAJ KE DIN YH SB DE DIA BAKI MAI KATTI HO TUMSE 🙄😝",
+"💌"
+],
+
+[
+"12 • JB TUM YH PADH RHE HUGE",
+"EK BAAT BATAO? 🤧",
+"kesa lg rha h ab apko acha lg rha h na bs yhi umeed h khush to ho rhe huge thoda sa",
+"🕊️"
+],
+
+[
+"13 • CHLO BAHUT BAAT HO GAI",
+"BYE MUJHE PATA H 😾",
+"tumhe bhi alas aa rha huga na yh sb padhne mai mai pagal toh ho jo tumhre liye itni badi web likh di 🙄 but mn kia tumhe khush krne ke esliye di h LOVE UH..💖💐😝😾 TaaTaa",
+"😾"
+],
+
+[
+"14 • ENJOY YOUR DAY",
+"AAJ KHOOB MASTI KRNA 🎉",
+"aaj bahut sari masti krna or bahut ghumna tumhri ammi ko mery trf se salam krna or unhe bhi happy day wish krna kyu ki es din vo bhi toh bahut khush hui hugi 😁😂?",
+"🎉"
+],
+
+[
+"15 • EK BAAT AUR",
+"ACHE SE FEEL KRNA 💚",
+"dekho mai yh umeed krti ho ki yh sb dekhne or feel krne ke baad tumhra din or dil dono ache huge inshallah ab mujeh nhi pta tumhe kitni ladkiyon ne diye huge wishing tumhe bs mai tumhe yh wish de rhi ho TaaTaa 💖🤲🏻",
+"🦋"
+],
+
+[
+"16 • INFINITE DUAS",
+"MORE DUAS FOR YOU 🤲🏻",
+"tumhe mai bahut dua de rhi ho aaj hmesha khush rho  🙄😝😾💋 .",
+"🌙"
+],
+
+[
+"17 • APNA KHITYL RKHNA",
+"VIDA LETI HO 💖",
+`ummaahhh💋💖💐
+
+ek akhiri cheez ...
+
+Thank you for being yourself. mujhe khushiyu mai sath dene ke liye 😾😝🙄 dukh mai to ate nhi ho but phr bhi thank uh bol dia khadoos 💖💖
+
+Happy Birthday, My Khadoos! 💚
+
+Once again, HAPPY BIRTHDAY!
+
+pata tum kitne saal ke ho gye huge pr dimag abhi bhi nhi aya yah allah esse aaj ke din gift mai dimag de dena pagal kahi ka or May Allah bless every coming day of your life. May you always be protected, successful, healthy 💚`,
+"🎂💋🧸"
+]
+
+];
+
+
+/* PAGE CONTROL */
+
+let current=0;
+
+function start(){
+
+    document.getElementById("cover").style.display="none";
+
+    document.getElementById("book").style.display="block";
+
+    showPage(0);
+
+}
+
+function showPage(index){
+
+    if(index<0 || index>=data.length) return;
+
+    current=index;
+
+    const container=document.getElementById("pages");
+
+    container.innerHTML="";
+
+    const page=document.createElement("div");
+
+    page.className="page active";
+
+    const small=document.createElement("div");
+    small.className="small";
+    small.textContent=data[index][0];
+
+    const emoji=document.createElement("div");
+    emoji.className="emoji";
+    emoji.textContent=data[index][3];
+
+    const heading=document.createElement("h2");
+    heading.textContent=data[index][1];
+
+    const paragraph=document.createElement("p");
+    paragraph.textContent=data[index][2];
+
+    page.appendChild(small);
+    page.appendChild(emoji);
+    page.appendChild(heading);
+    page.appendChild(paragraph);
+
+    container.appendChild(page);
+
+    document.getElementById("counter").textContent=
+    String(index+1).padStart(2,"0")+" / "+data.length;
+
+    document.getElementById("bar").style.width=
+    ((index+1)/data.length*100)+"%";
+
+}
+
+function next(){
+
+    if(current<data.length-1){
+
+        showPage(current+1);
+
+    }else{
+
+        showPage(0);
+
+    }
+
+}
+
+function previous(){
+
+    if(current>0){
+
+        showPage(current-1);
+
+    }else{
+
+        document.getElementById("book").style.display="none";
+
+        document.getElementById("cover").style.display="flex";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
